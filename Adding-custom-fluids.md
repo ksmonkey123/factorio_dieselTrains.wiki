@@ -3,7 +3,7 @@ The safest way to add new fluids to the DieselTrains mod is to create a small mo
 Such a mod would consist of only 3 files:
 
 ## `info.json`
-This is the root file for the mod. please choose your own `name`, `version` and `title`. Make sure the dieselTrains mod is listed in the `dependencies` alongside any mods that create the fluid you want to add. Listing the fluid source mod as a dependency ensures proper loading order.
+This is the root file for the mod. Please choose your own `name`, `version` and `title`. Make sure the dieselTrains mod is listed in the `dependencies` alongside any mods that create the fluid you want to add. Listing the fluid source mod as a dependency ensures proper loading order.
 ```json
 {
     "name": "dieselTrains_customFluid",
@@ -63,7 +63,6 @@ patchBarrel(data.raw["item"]["crude-oil-barrel"], "25MJ") -- 1 barrel = 50 fluid
 ## `control.lua`
 This file configures the fluid configured in `data-final-fixes.lua` to be actually usable in-game. For the moment this separation into data- and control-phase is necessary due to factorio constraints.
 
-Add this last file into your mod (and adjust it to your fluid):
 ```lua
 local function ON_INIT()
   -- this call registers the fluid "crude-oil" as a member of the fuel category "Diesel-Locomotive-fluid"
